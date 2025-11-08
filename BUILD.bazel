@@ -1,0 +1,8 @@
+"""Root build file for Green Hills embedded rules."""
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "LICENSE",
+    "README.md",
+])

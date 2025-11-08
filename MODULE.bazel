@@ -1,0 +1,11 @@
+"""Bazel module for Green Hills embedded C/C++ toolchain rules."""
+
+module(
+    name = "rules_greenhills_embedded",
+    version = "1.0.0",
+)
+
+bazel_dep(name = "platforms", version = "0.0.8")
+bazel_dep(name = "rules_cc", version = "0.0.9")
+
+register_toolchains("//toolchain:all")

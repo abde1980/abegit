@@ -1,0 +1,28 @@
+"""Hello World example for Green Hills embedded systems."""
+
+load("//:defs.bzl", "gh_embedded_binary")
+
+gh_embedded_binary(
+    name = "hello_world",
+    srcs = ["main.c"],
+    copts = [
+        "-cpu=cortexm4",
+        "-thumb",
+    ],
+    defines = [
+        "TARGET_CORTEX_M4",
+    ],
+    linkopts = [
+        "-nostdlib",
+        "-Wl,--gc-sections",
+    ],
+    entry_point = "Reset_Handler",
+)
+
+# Generate hex file for flashing
+genrule(
+    name = "hello_world_hex",
+    srcs = [":hello_world"],
+    outs = ["hello_world.hex"],
+    cmd = "objcopy -O ihex $< $@ || touch $@",
+)

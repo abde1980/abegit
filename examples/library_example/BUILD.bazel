@@ -1,0 +1,31 @@
+"""Library example for Green Hills embedded systems."""
+
+load("//:defs.bzl", "gh_embedded_binary", "gh_embedded_library")
+
+gh_embedded_library(
+    name = "math_utils",
+    srcs = ["math_utils.c"],
+    hdrs = ["math_utils.h"],
+    copts = [
+        "-cpu=cortexm4",
+        "-thumb",
+    ],
+)
+
+gh_embedded_binary(
+    name = "library_example",
+    srcs = ["main.c"],
+    deps = [":math_utils"],
+    copts = [
+        "-cpu=cortexm4",
+        "-thumb",
+    ],
+    defines = [
+        "TARGET_CORTEX_M4",
+    ],
+    linkopts = [
+        "-nostdlib",
+        "-Wl,--gc-sections",
+    ],
+    entry_point = "Reset_Handler",
+)

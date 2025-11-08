@@ -1,0 +1,30 @@
+# Bazel build outputs
+/bazel-*
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Compiled outputs
+*.o
+*.a
+*.so
+*.elf
+*.hex
+*.bin
+*.srec
+*.map
+
+# Debug files
+*.dwarf
+
+# Temporary files
+*.tmp
+*.bak

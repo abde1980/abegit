@@ -1,0 +1,27 @@
+# Bazel configuration for Green Hills embedded projects
+
+# Build configuration
+build --verbose_failures
+build --keep_going
+build --jobs=auto
+
+# Use the Green Hills toolchain
+build --incompatible_enable_cc_toolchain_resolution
+
+# Default compilation mode
+build --compilation_mode=opt
+
+# Show test output
+test --test_output=errors
+
+# Cache configuration
+build --disk_cache=~/.cache/bazel
+
+# Logging
+build --show_progress_rate_limit=0.5
+
+# Color output
+common --color=yes
+
+# User-specific configuration (create this file with your local settings)
+try-import %workspace%/.bazelrc.user

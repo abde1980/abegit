@@ -1,0 +1,62 @@
+"""Multi-architecture example for Green Hills embedded systems."""
+
+load("//:defs.bzl", "gh_embedded_binary", "gh_embedded_library")
+
+# Shared library that works across architectures
+gh_embedded_library(
+    name = "common_lib",
+    srcs = ["common.c"],
+    hdrs = ["common.h"],
+)
+
+# ARM Cortex-M4 binary
+gh_embedded_binary(
+    name = "app_cortex_m4",
+    srcs = ["main.c"],
+    deps = [":common_lib"],
+    copts = [
+        "-cpu=cortexm4",
+        "-thumb",
+    ],
+    defines = [
+        "TARGET_CORTEX_M4",
+    ],
+    linkopts = [
+        "-nostdlib",
+    ],
+    entry_point = "Reset_Handler",
+)
+
+# PowerPC binary
+gh_embedded_binary(
+    name = "app_powerpc",
+    srcs = ["main.c"],
+    deps = [":common_lib"],
+    copts = [
+        "-cpu=ppc",
+    ],
+    defines = [
+        "TARGET_POWERPC",
+    ],
+    linkopts = [
+        "-nostdlib",
+    ],
+    entry_point = "_start",
+)
+
+# ARM64 binary
+gh_embedded_binary(
+    name = "app_arm64",
+    srcs = ["main.c"],
+    deps = [":common_lib"],
+    copts = [
+        "-cpu=cortexa53",
+    ],
+    defines = [
+        "TARGET_ARM64",
+    ],
+    linkopts = [
+        "-nostdlib",
+    ],
+    entry_point = "_start",
+)
